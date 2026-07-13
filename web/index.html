@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="LuminaFlow - Calm Clarity. Daily Flow. A premium life companion app for tasks, habits, focus, and mindfulness.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="LuminaFlow">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#0A0E1A">
+
+  <title>LuminaFlow</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Loading screen */
+    body {
+      background-color: #0A0E1A;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #0A0E1A, #141928, #1A2640);
+    }
+
+    #loading-logo {
+      font-size: 48px;
+      margin-bottom: 16px;
+      animation: pulse 2s infinite;
+    }
+
+    #loading-title {
+      color: #4ECDC4;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    #loading-subtitle {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+    }
+
+    #loading-bar {
+      width: 120px;
+      height: 2px;
+      background: rgba(78, 205, 196, 0.2);
+      border-radius: 1px;
+      margin-top: 32px;
+      overflow: hidden;
+    }
+
+    #loading-progress {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #4ECDC4, #38B2A8);
+      border-radius: 1px;
+      animation: loading 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes loading {
+      0% { width: 0; margin-left: 0; }
+      50% { width: 100%; margin-left: 0; }
+      100% { width: 0; margin-left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div id="loading-logo">✨</div>
+    <div id="loading-title">LuminaFlow</div>
+    <div id="loading-subtitle">Calm Clarity. Daily Flow.</div>
+    <div id="loading-bar">
+      <div id="loading-progress"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loading = document.getElementById('loading');
+      if (loading) {
+        loading.style.opacity = '0';
+        loading.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loading.remove(), 500);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
